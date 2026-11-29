@@ -6,10 +6,11 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.sun.tools.javac.tree.DCTree;
 
 public class TurretRotation {
 
-    CRServo turretServo;
+    DcMotorEx turretTurner;
     PIDController turretPID;
     DcMotorEx turretEncoder;
     double timeStep = 0.02;
@@ -21,7 +22,7 @@ public class TurretRotation {
     double turretPower = 0; // Power to apply to the turret servo
 
     public void init(HardwareMap hardwareMap) {
-        turretServo = hardwareMap.get(CRServo.class, "turretServo");
+        turretTurner = hardwareMap.get(DcMotorEx.class, "turretTurner");
         turretEncoder = hardwareMap.get(DcMotorEx.class, "turretEncoder");
         turretEncoder.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         turretPID = new PIDController(kP, kI, kD);
@@ -29,8 +30,9 @@ public class TurretRotation {
     }
 
     public void rotateTurret(double power) {
-        turretServo.setPower(power);
+        turretTurner.setPower(power);
     }
+
     public void updateTurret(double targetAngle) {
         double currentAngle = turretEncoder.getCurrentPosition() / 114.0; //last year we used the same encoder + we dviided by 114 for some reason butr idk why
         double error = targetAngle - currentAngle;
