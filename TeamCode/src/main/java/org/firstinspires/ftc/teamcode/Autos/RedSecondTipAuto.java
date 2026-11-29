@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.ScrimmageAutos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -20,7 +19,6 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
-import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -44,13 +42,9 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 // Could track both color's april tags
 //  - It will only ever see the correct one (other april tag is on the other side)
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous
-public class RedScrimmageSecondTipAuto extends OpMode {
+public class RedSecondTipAuto extends OpMode {
 
     Launcher launcher;
     Drive drive;

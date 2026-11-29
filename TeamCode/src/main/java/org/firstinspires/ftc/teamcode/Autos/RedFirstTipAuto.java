@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ScrimmageAutos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
@@ -17,7 +17,6 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
@@ -53,7 +52,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 
 @Autonomous
-public class RedScrimmageFirstTipAuto extends OpMode {
+public class RedFirstTipAuto extends OpMode {
 
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();

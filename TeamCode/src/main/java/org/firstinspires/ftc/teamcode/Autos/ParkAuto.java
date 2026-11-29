@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ScrimmageAutos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
@@ -31,7 +31,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 // No difference by alliance
 
 @Autonomous
-public class ScrimmageParkAuto extends OpMode {
+public class ParkAuto extends OpMode {
 
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
