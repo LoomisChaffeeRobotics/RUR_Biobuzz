@@ -19,4 +19,8 @@ public class FlowerBumper {
         bumper.setPosition(0);
     }
 
+    public void go(double pos) {
+        bumper.setPosition(pos);
+    }
+
 }

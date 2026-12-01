@@ -44,6 +44,8 @@ public class FlowerBumperTesting extends OpMode {
             pos -= 0.01;
         }
 
+        bumper.go(pos);
+
         telemetry.addData("Position: ", pos);
         telemetry.update();
 
