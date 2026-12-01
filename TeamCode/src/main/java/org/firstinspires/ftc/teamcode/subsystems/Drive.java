@@ -17,6 +17,8 @@ public class Drive {
 
 
     public double currentYaw = 0;
+
+    public double robotYawFromTag = 0;
     Camera cameraClass;
     public void init(HardwareMap hardwareMap) {
         frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft");
@@ -79,15 +81,32 @@ public class Drive {
         int[] cluster_list = colorID == 1 ? cameraClass.red_cluster_list : cameraClass.blue_cluster_list;
 
         // angle assumes y is up/down, x is left/right
-        double angle = cameraClass.getAprilTagAngle(cluster_list) > 3 ? cameraClass.getAprilTagAngle(cluster_list) : 0;
+        double angle = Math.abs(cameraClass.getAprilTagAngle(cluster_list)) > 3 ? cameraClass.getAprilTagAngle(cluster_list) : 0;
 
         // MUST add +angle to get the target yaw
         // -- > targetYaw = yaw + angle;
 
+        double normalizedYaw = 0;
+
+        if (currentYaw > 180) {normalizedYaw = currentYaw - 360;}
+        if (currentYaw < -180) {normalizedYaw = currentYaw + 360;}
+
+        if (cameraClass.canSeeTag) {
+
+            // if can see tag, find the offset between robot heading and april tag calcuated angle
+
+            robotYawFromTag = -normalizedYaw - angle;
+
+        }
+        else {
+
+            //if cant see tag, use robot heading + offset as backup to find angle
+            angle = ((-normalizedYaw) - robotYawFromTag) > 3 ? ((-normalizedYaw) - robotYawFromTag) : 0;
+        }
 
         // maybe replace with PIDF soon but im too lazy
         //decay is basically just making so that the smaller the angle, the smaller the motor power so that no overshoot
-        double decayConstant = Math.min(Math.abs(angle > 180 ? angle - 360 : angle)/60, 1);
+        double decayConstant = Math.min(Math.abs(angle > 180 ? angle - 360 : angle)/180, .6);
 
 
         return decayConstant * Math.signum(angle);

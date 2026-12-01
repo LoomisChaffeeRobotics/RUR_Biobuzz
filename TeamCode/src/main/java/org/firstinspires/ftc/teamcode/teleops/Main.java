@@ -69,7 +69,7 @@ public class Main extends OpMode {
             launcherClass.pollen_servo.setPower(-1);
             launcherClass.turret_feeder.setPower(-1);
         }
-        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 10;
+        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 1;
         //only checks limelight every 10 loops
 
         //make sure to differentiate by color/team!!!!!!
@@ -130,12 +130,12 @@ public class Main extends OpMode {
 
         telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
-        if (gamepad2.right_bumper) {
-            launcherClass.feederPower += 0.001;
-        }
-        else if (gamepad2.left_bumper) {
-            launcherClass.feederPower -= 0.001;
-        }
+//        if (gamepad2.right_bumper) {
+//            launcherClass.feederPower += 0.001;
+//        }
+//        else if (gamepad2.left_bumper) {
+//            launcherClass.feederPower -= 0.001;
+//        }
 
         //feeder for turrets
         launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y);
@@ -168,6 +168,9 @@ public class Main extends OpMode {
         telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
         telemetry.addData("Nectar Turret Up to Speed: ", launcherClass.isLauncherPowered(2, launcherClass.targetRPMList[1], launcherClass.globalEpsilon));
         telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
+        telemetry.addData("Distance: ", projection_distance);
+        telemetry.addData("Can see april tag: ", camera.canSeeTag);
+        telemetry.addData("tag offset from yaw: ", drive.robotYawFromTag);
 
 
         telemetry.update();

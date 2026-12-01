@@ -42,6 +42,8 @@ public class Camera {
 
     public double[] lastPos = new double[] {0, 0, 0};
 
+    public boolean canSeeTag = false;
+
     public void init(HardwareMap hardwareMap, double[] odometryParameters) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(0);
@@ -77,7 +79,10 @@ public class Camera {
             //only runs every couple of loops
 
             LLResult result = limelight.getLatestResult();
-            if (result == null || !result.isValid()) return new double[]{0, 0, 0};
+            if (result == null || !result.isValid()) {
+                canSeeTag = false;
+                return new double[]{0, 0, 0};
+            }
 
             for (LLResultTypes.FiducialResult fr : result.getFiducialResults()) {
 
@@ -86,22 +91,34 @@ public class Camera {
                     if (fr.getFiducialId() == id) {
                         // is it relative to robot or for the entire space??????
                         Position p = fr.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
+                        canSeeTag = true;
                         return new double[]{p.x, p.y, p.z};
                     }
 
                 }
             }
         }
+        canSeeTag = false;
         return new double[]{0, 0, 0};
     }
 
     public double getAprilTagAngle(int[] cluster_list) {
 
-        double[] position = getAprilTagPosition(cluster_list);
+        double[] pos = getAprilTagPosition(cluster_list);
+
+
+        if (Double.isNaN((pos[0] * pos[0]) + (pos[1] * pos[1]) + (pos[2] * pos[2])) || ((pos[0] * pos[0]) + (pos[1] * pos[1]) + (pos[2] * pos[2])) == 0) {
+            pos = lastPos;
+        }
+        else {
+            lastPos = pos;
+        }
+
+
 
 
         // angle assumes y is up/down, x is left/right
-        double angle = Math.toDegrees(Math.atan2(position[0], -position[1]));
+        double angle = Math.toDegrees(Math.atan2(pos[0], -pos[1]));
 
         return angle;
 
