@@ -65,21 +65,13 @@ public class SimpleSoloAuto extends OpMode {
 
     public double[] odometryConstants = {0, 0, 0};
 
-    private double[] pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
-            launcherClass.pollen_distance_list,
-            launcherClass.pollen_power_list,
-            52,
-            launcherClass.globalDelta);
+    private double[] pollenTurretPower;
 
 
     //Commands
     Command spinUpPollen = Command.build()
-            .setExecute(() -> {
-                launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, true);
-            })
-            .setDone(() -> {
-                return(launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
-            });
+            .setExecute(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, true))
+            .setDone(() -> (launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
 
     Command shootPollen = sequential(
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true)),
@@ -115,6 +107,11 @@ public class SimpleSoloAuto extends OpMode {
 
         launcherClass = new Launcher();
         launcherClass.init(hardwareMap);
+        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
+                launcherClass.pollen_distance_list,
+                launcherClass.pollen_power_list,
+                52,
+                launcherClass.globalDelta);
 
     }
 

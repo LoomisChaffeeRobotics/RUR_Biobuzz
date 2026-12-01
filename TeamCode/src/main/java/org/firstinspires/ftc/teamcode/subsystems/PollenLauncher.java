@@ -82,7 +82,7 @@ public class PollenLauncher {
         return new int[] {bottom, top};
 
     }
-    public double[] interpolateLauncherPowerFromTable(int launcherID, double[] distanceList, double[] powerList, double targetDistance, double deltaDistance) {
+    public double[] interpolateLauncherPowerFromTable(double[] distanceList, double[] powerList, double targetDistance, double deltaDistance) {
 
         // FUNCTIONALITY:
         // launcherID -> is NECTAR launcher vs. POLLEN launcher
@@ -113,12 +113,12 @@ public class PollenLauncher {
         //powerList[powerBounds[1]] = upper bound velocity
         //powerList[0] = lowest velocity in the look up table
 
-        targetRPMList[launcherID - 1] = targetRPM;
+        targetRPMList[0] = targetRPM;
 
         return new double[] {targetRPM, powerBounds[0], powerBounds[1]};
     }
 
-    public boolean isLauncherPowered(int launcherID, double targetRPM, double epsilon) {
+    public boolean isLauncherPowered(double targetRPM, double epsilon) {
 
         // FUNCTIONALITY:
         // launcherID -> is NECTAR launcher vs. POLLEN launcher
@@ -137,7 +137,7 @@ public class PollenLauncher {
         return Math.abs(rpm - targetRPM - 75) <= epsilon;
     }
 
-    public void toggleLauncher(int launcherID, double[] result, double epsilon, boolean toggle) {
+    public void toggleLauncher(double[] result, double epsilon, boolean toggle) {
         // FUNCTIONALITY:
         // launcherID -> is NECTAR launcher vs. POLLEN launcher
             // launcherID = 1 -> POLLEN
@@ -149,10 +149,10 @@ public class PollenLauncher {
         // CLASS INTERACTIONS:
         // N/A
 
-        if (launcherID == 1) {
-            pollen_launcher.setVelocity(toggle ? result[0] + 75 : 0);
-            pollen_servo.setPower(toggle ? -1 : 0);
-        }
+
+        pollen_launcher.setVelocity(toggle ? result[0] + 75 : 0);
+        pollen_servo.setPower(toggle ? -1 : 0);
+
 //        else  {
 //            nectar_launcher.setVelocity(toggle ? result[0] + 75 : 0);
 //            nectar_servo.setPower(toggle ? 1 : 0);
@@ -170,7 +170,7 @@ public class PollenLauncher {
         // CLASS INTERACTIONS:
         // N/A
 
-        if(isLauncherPowered(1, RPMList[0], epsilon) || isLauncherPowered(2, RPMList[1], epsilon)) {
+        if(isLauncherPowered(RPMList[0], epsilon) || isLauncherPowered(RPMList[1], epsilon)) {
             turret_feeder.setPower(toggle ? PollenLauncher.feederPower : 0);
         } else {
             turret_feeder.setPower(0);

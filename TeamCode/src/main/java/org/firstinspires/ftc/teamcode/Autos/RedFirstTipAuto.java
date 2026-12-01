@@ -95,12 +95,7 @@ public class RedFirstTipAuto extends OpMode {
 
     public double[] odometryConstants = {0, 0, 0};
 
-    private double[] pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
-        launcherClass.pollen_distance_list,
-        launcherClass.pollen_power_list,
-        52,
-        launcherClass.globalDelta);
-
+    private double[] pollenTurretPower;
 
 
     //Commands
@@ -179,6 +174,11 @@ public class RedFirstTipAuto extends OpMode {
         launcherClass.init(hardwareMap);
         cameraClass = new Camera();
         cameraClass.init(hardwareMap, odometryConstants);
+        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
+                launcherClass.pollen_distance_list,
+                launcherClass.pollen_power_list,
+                52,
+                launcherClass.globalDelta);
 
     }
 

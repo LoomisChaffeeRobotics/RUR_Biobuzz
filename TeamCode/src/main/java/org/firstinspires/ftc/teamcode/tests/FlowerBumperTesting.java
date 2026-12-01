@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerBumper;
 import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 
+@TeleOp
 public class FlowerBumperTesting extends OpMode {
 
     Drive drive;

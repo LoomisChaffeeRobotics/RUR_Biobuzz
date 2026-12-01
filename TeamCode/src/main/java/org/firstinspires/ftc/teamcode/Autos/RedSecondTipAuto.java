@@ -47,7 +47,6 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 public class RedSecondTipAuto extends OpMode {
 
     Launcher launcher;
-    Drive drive;
 
     Camera camera;
 
@@ -71,13 +70,7 @@ public class RedSecondTipAuto extends OpMode {
     public Path park() {
         return Paths.line(parkStart, park).linear(parkStart, park);
     }
-    double[] turretPower = launcher.interpolateLauncherPowerFromTable(
-            1,
-            launcher.pollen_distance_list,
-            launcher.pollen_power_list,
-            52,
-            launcher.globalDelta
-    );
+    public double[] turretPower;
 
     double[] RPM = launcher.targetRPMList;
     Command spinupwheel = Command.build()
@@ -118,7 +111,18 @@ public class RedSecondTipAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        launcher = new Launcher();
+        launcher.init(hardwareMap);
+        camera = new Camera();
+        camera.init(hardwareMap, new double[]{0, 0, 0});
 
+        turretPower = launcher.interpolateLauncherPowerFromTable(
+                1,
+                launcher.pollen_distance_list,
+                launcher.pollen_power_list,
+                52,
+                launcher.globalDelta
+        );
     }
 
     @Override

@@ -90,7 +90,7 @@ public class PollenMain extends OpMode {
         // pollen launcher
 
         launcherClass.toggleLauncher(1,
-                launcherClass.interpolateLauncherPowerFromTable(1,
+                launcherClass.interpolateLauncherPowerFromTable(
                         launcherClass.pollen_distance_list,
                         launcherClass.pollen_power_list,
                         projection_distance,
@@ -139,7 +139,7 @@ public class PollenMain extends OpMode {
         telemetry.addLine("Drive Coach Information:");
 
         telemetry.addData("Team: ", (isRed ? "Red" : "Blue"));
-        telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
+        telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
         telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
 
 
