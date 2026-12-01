@@ -89,7 +89,7 @@ public class PollenMain extends OpMode {
         //launcher handling
         // pollen launcher
 
-        launcherClass.toggleLauncher(1,
+        launcherClass.toggleLauncher(
                 launcherClass.interpolateLauncherPowerFromTable(
                         launcherClass.pollen_distance_list,
                         launcherClass.pollen_power_list,
