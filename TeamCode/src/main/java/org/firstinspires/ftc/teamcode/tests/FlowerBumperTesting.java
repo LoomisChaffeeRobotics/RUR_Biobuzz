@@ -4,19 +4,26 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerBumper;
+import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 
 public class FlowerBumperTesting extends OpMode {
 
     Drive drive;
+    Odometry odometry;
     FlowerBumper bumper;
 
-    double pos = 0.5;
+    public double pos = 0.5;
+
+    public double[] odometryConstants = {0, 0, 0};
 
     @Override
     public void init() {
 
         drive = new Drive();
         drive.init(hardwareMap);
+
+        odometry = new Odometry();
+        odometry.init(hardwareMap, odometryConstants);
 
         bumper = new FlowerBumper();
         bumper.init(hardwareMap);
@@ -25,6 +32,8 @@ public class FlowerBumperTesting extends OpMode {
 
     @Override
     public void loop() {
+
+        drive.driveUpdateFromGamepadInput(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x, odometry.getRobotAngle());
 
         //Can Hold
         if (gamepad1.a){
