@@ -75,7 +75,7 @@ public class PollenMain extends OpMode {
         }
 
 
-            projectionDistance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
+        projectionDistance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
 
 
 //        if (gamepad1.left_trigger_pressed){
@@ -111,7 +111,9 @@ public class PollenMain extends OpMode {
 
         telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
+        telemetry.addData("projection distanxe shahahaha", projectionDistance);
         if (gamepad2.right_bumper) {
+
             launcherClass.feederPower += 0.001;
         }
         else if (gamepad2.left_bumper) {

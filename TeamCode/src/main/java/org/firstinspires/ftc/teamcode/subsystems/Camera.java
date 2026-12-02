@@ -22,8 +22,8 @@ public class Camera {
     public Limelight3A limelight;
 //    Odometry odometry;
     HardwareMap hardwareMap;
-    public double camera_height = 15.5;
-    public double target_height = 48;
+    public double camera_height = 9;
+    public double target_height = 50;
 
     public double camera_mounted_angle = 30;
     public double height_from_apriltag = target_height - camera_height;

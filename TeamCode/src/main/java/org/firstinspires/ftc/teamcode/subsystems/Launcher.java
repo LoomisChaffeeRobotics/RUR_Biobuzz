@@ -36,7 +36,7 @@ public class Launcher {
 
     public static double feederPower = 1;
     
-    public static int funny_quirky_power_offset = -100;
+    public static int funny_quirky_power_offset = -700;
 
 
     public PIDFCoefficients pollenLauncherPIDF = new PIDFCoefficients(pollenP, pollenI, pollenD, pollenF);
