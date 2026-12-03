@@ -33,6 +33,7 @@ public class PollenLauncher {
 //    public double nectarF = -3.1;
 
     public static double feederPower = 1;
+    public static int funny_quirky_power_offset = -155;
 
 
     public PIDFCoefficients pollenLauncherPIDF = new PIDFCoefficients(pollenP, pollenI, pollenD, pollenF);
@@ -44,6 +45,7 @@ public class PollenLauncher {
 
     public static double[] targetRPMList = {0, 0};
 
+    
     public void init(HardwareMap hardwareMap) {
         pollen_launcher = hardwareMap.get(DcMotorEx.class, "pollen_launcher");
         pollen_launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -134,7 +136,7 @@ public class PollenLauncher {
 
         double rpm = launcherVelocity;
 
-        return Math.abs(rpm - targetRPM - 75) <= epsilon;
+        return Math.abs(rpm - targetRPM - funny_quirky_power_offset) <= epsilon;
     }
 
     public void toggleLauncher(double[] result, double epsilon, boolean toggle) {
@@ -150,14 +152,14 @@ public class PollenLauncher {
         // N/A
 
 
-        pollen_launcher.setVelocity(toggle ? result[0] + 75 : 0);
+        pollen_launcher.setVelocity(toggle ? result[0] + funny_quirky_power_offset : 0);
         pollen_servo.setPower(toggle ? -1 : 0);
 
 //        else  {
-//            nectar_launcher.setVelocity(toggle ? result[0] + 75 : 0);
+//            nectar_launcher.setVelocity(toggle ? result[0] + funny_quirky_power_offset : 0);
 //            nectar_servo.setPower(toggle ? 1 : 0);
 //        }
-        lastVelocity = toggle ? -(result[0] + 75) : 0;
+        lastVelocity = toggle ? -(result[0] + funny_quirky_power_offset) : 0;
 
     }
 

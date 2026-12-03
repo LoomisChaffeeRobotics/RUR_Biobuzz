@@ -77,7 +77,7 @@ public class Odometry {
 
         // CLASS INTERACTIONS:
         // N/A
-        return pinpoint.getHeading(AngleUnit.DEGREES) - resetOffsetDegrees;
+        return AngleUnit.normalizeDegrees(pinpoint.getHeading(AngleUnit.DEGREES) - resetOffsetDegrees);
     }
 
     public double[] getRobotVelocity() {

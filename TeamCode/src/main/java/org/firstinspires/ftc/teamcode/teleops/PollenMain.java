@@ -22,6 +22,8 @@ public class PollenMain extends OpMode {
 
     public double[] odometryConstants = {0, 0, 0};
     double distanceToAprilTag = 0;
+
+    double hyp_distance = 0;
     double projectionDistance;
     int targetAprilTagID = 1;
 
@@ -63,8 +65,12 @@ public class PollenMain extends OpMode {
         if (gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed) {
             intake.intakeMotor.setPower(-1);
             launcherClass.pollen_launcher.setPower(-1);
-            launcherClass.pollen_servo.setPower(-1);
+            launcherClass.pollen_servo.setPower(1);
             launcherClass.turret_feeder.setPower(-1);
+            intake.transferMotor.setPower(-1);
+        } else {
+            intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
+
         }
         camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 3;
         //only checks limelight every 10 loops
@@ -74,8 +80,9 @@ public class PollenMain extends OpMode {
             odometry.resetYaw();
         }
 
+        hyp_distance = camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list));
 
-        projectionDistance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
+        projectionDistance = Math.sqrt(Math.max((hyp_distance * hyp_distance) - (camera.height_from_apriltag * camera.height_from_apriltag), 0));
 
 
 //        if (gamepad1.left_trigger_pressed){
@@ -83,7 +90,7 @@ public class PollenMain extends OpMode {
 //            this.loop();
 //        }
 
-        intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
+
 
 
         drive.driveUpdateFromGamepadInput(
@@ -109,7 +116,7 @@ public class PollenMain extends OpMode {
             a2Pressed = !a2Pressed;
         }
 
-        telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
+//        telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
         telemetry.addData("projection distanxe shahahaha", projectionDistance);
         if (gamepad2.right_bumper) {
@@ -142,14 +149,16 @@ public class PollenMain extends OpMode {
 
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
-        telemetry.addData("Decay * Camera Angle", drive.turnToHive(isRed ? 1 : 0));
+//        telemetry.addData("Decay * Camera Angle", drive.turnToHive(isRed ? 1 : 0));
+        telemetry.addData("launcher velocity", launcherClass.pollen_launcher.getVelocity());
+        telemetry.addData("target velocity", launcherClass.lastVelocity);
 
 
         telemetry.addLine("Drive Coach Information:");
 
         telemetry.addData("Team: ", (isRed ? "Red" : "Blue"));
         telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
-        telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
+//        telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
 
 
         telemetry.update();
