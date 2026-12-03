@@ -86,9 +86,9 @@ public class RedSecondTipAuto extends OpMode {
             });
 
     Command shoot = sequential(
-            instant(()->launcher.feedLauncher(RPM,launcher.globalEpsilon,true)),
+            instant(()->launcher.feedLauncher(RPM,launcher.globalEpsilon,true, true)),
             waitMs(10000),
-            instant(()->launcher.feedLauncher(RPM,launcher.globalEpsilon,false))
+            instant(()->launcher.feedLauncher(RPM,launcher.globalEpsilon,false, false))
     );
     private Command autoRoutine() {
 

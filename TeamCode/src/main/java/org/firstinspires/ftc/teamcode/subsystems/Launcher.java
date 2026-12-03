@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad2;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
@@ -164,7 +166,7 @@ public class Launcher {
 
     }
 
-    public void feedLauncher(double[] RPMList, double epsilon, boolean toggle) {
+    public void feedLauncher(double[] RPMList, double epsilon, boolean toggle, boolean override) {
 
         // FUNCTIONALITY:
         // feeds game pieces into turrets
@@ -173,7 +175,7 @@ public class Launcher {
         // CLASS INTERACTIONS:
         // N/A
 
-        if(isLauncherPowered(1, RPMList[0], epsilon) || isLauncherPowered(2, RPMList[1], epsilon)) {
+        if(isLauncherPowered(1, RPMList[0], epsilon) || override) {
             turret_feeder.setPower(toggle ? Launcher.feederPower : 0);
         } else {
             turret_feeder.setPower(0);

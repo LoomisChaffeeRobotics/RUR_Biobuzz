@@ -121,7 +121,7 @@ public class PollenMain extends OpMode {
         }
 
         //feeder for turret
-        launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y);
+        launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y, gamepad2.x);
 
         //selecting team
         if (gamepad2.dpadUpWasPressed()){

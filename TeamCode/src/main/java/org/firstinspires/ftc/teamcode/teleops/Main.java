@@ -138,7 +138,7 @@ public class Main extends OpMode {
 //        }
 
         //feeder for turrets
-        launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y);
+        launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y, gamepad2.x);
 
         //selecting team
         if (gamepad2.dpadUpWasPressed()){

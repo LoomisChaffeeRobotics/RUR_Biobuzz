@@ -161,7 +161,7 @@ public class PollenLauncher {
 
     }
 
-    public void feedLauncher(double[] RPMList, double epsilon, boolean toggle) {
+    public void feedLauncher(double[] RPMList, double epsilon, boolean toggle, boolean override) {
 
         // FUNCTIONALITY:
         // feeds game pieces into turrets
@@ -170,7 +170,7 @@ public class PollenLauncher {
         // CLASS INTERACTIONS:
         // N/A
 
-        if(isLauncherPowered(RPMList[0], epsilon) || isLauncherPowered(RPMList[1], epsilon)) {
+        if(isLauncherPowered(RPMList[0], epsilon) || override) {
             turret_feeder.setPower(toggle ? PollenLauncher.feederPower : 0);
         } else {
             turret_feeder.setPower(0);
