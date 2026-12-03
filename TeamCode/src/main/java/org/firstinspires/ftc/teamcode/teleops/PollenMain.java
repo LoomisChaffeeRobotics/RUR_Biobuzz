@@ -146,7 +146,7 @@ public class PollenMain extends OpMode {
 
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
-        telemetry.addData("Decay * Camera Angle", drive.turnToHive(isRed ? 1 : 0));
+//        telemetry.addData("Decay * Camera Angle", drive.turnToHive(isRed ? 1 : 0));
         telemetry.addData("launcher velocity", launcherClass.pollen_launcher.getVelocity());
         telemetry.addData("target velocity", launcherClass.lastVelocity);
 
