@@ -63,8 +63,12 @@ public class PollenMain extends OpMode {
         if (gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed) {
             intake.intakeMotor.setPower(-1);
             launcherClass.pollen_launcher.setPower(-1);
-            launcherClass.pollen_servo.setPower(-1);
+            launcherClass.pollen_servo.setPower(1);
             launcherClass.turret_feeder.setPower(-1);
+            intake.transferMotor.setPower(-1);
+        } else {
+            intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
+
         }
         camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 3;
         //only checks limelight every 10 loops
@@ -83,7 +87,7 @@ public class PollenMain extends OpMode {
 //            this.loop();
 //        }
 
-        intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
+
 
 
         drive.driveUpdateFromGamepadInput(

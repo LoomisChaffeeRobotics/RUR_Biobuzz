@@ -84,18 +84,31 @@ public class Camera {
                 return new double[]{0, 0, 0};
             }
 
+            double x = 0;
+            double y = 0;
+            double z = 0;
+            int matchingTagCount = 0;
+
             for (LLResultTypes.FiducialResult fr : result.getFiducialResults()) {
-
                 for (int id : cluster_list) {
-
                     if (fr.getFiducialId() == id) {
-                        // is it relative to robot or for the entire space??????
                         Position p = fr.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
-                        canSeeTag = true;
-                        return new double[]{p.x, p.y, p.z};
+                        x += p.x;
+                        y += p.y;
+                        z += p.z;
+                        matchingTagCount++;
+                        break;
                     }
-
                 }
+            }
+
+            if (matchingTagCount > 0) {
+                canSeeTag = true;
+                return new double[]{
+                        x / matchingTagCount,
+                        y / matchingTagCount,
+                        z / matchingTagCount
+                };
             }
         }
         canSeeTag = false;
@@ -130,4 +143,3 @@ public class Camera {
 // needs to use Limelight camera sensor to get position of a specific aprilTag
 // use aprilTagID to identify which april tag you are getting the distance from
 // returns the April tag position [x, y, z]
-
