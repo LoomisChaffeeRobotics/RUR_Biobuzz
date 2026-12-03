@@ -33,7 +33,7 @@ public class PollenLauncher {
 //    public double nectarF = -3.1;
 
     public static double feederPower = 1;
-    public static int funny_quirky_power_offset = -167;
+    public static int funny_quirky_power_offset = -155;
 
 
     public PIDFCoefficients pollenLauncherPIDF = new PIDFCoefficients(pollenP, pollenI, pollenD, pollenF);
