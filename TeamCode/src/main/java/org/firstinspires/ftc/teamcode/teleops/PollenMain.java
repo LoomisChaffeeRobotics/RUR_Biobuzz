@@ -22,6 +22,8 @@ public class PollenMain extends OpMode {
 
     public double[] odometryConstants = {0, 0, 0};
     double distanceToAprilTag = 0;
+
+    double hyp_distance = 0;
     double projectionDistance;
     int targetAprilTagID = 1;
 
@@ -78,8 +80,9 @@ public class PollenMain extends OpMode {
             odometry.resetYaw();
         }
 
+        hyp_distance = camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list));
 
-        projectionDistance = Math.sqrt(Math.max((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag), 0));
+        projectionDistance = Math.sqrt(Math.max((hyp_distance * hyp_distance) - (camera.height_from_apriltag * camera.height_from_apriltag), 0));
 
 
 //        if (gamepad1.left_trigger_pressed){
@@ -113,7 +116,7 @@ public class PollenMain extends OpMode {
             a2Pressed = !a2Pressed;
         }
 
-        telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
+//        telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
         telemetry.addData("projection distanxe shahahaha", projectionDistance);
         if (gamepad2.right_bumper) {
@@ -155,7 +158,7 @@ public class PollenMain extends OpMode {
 
         telemetry.addData("Team: ", (isRed ? "Red" : "Blue"));
         telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
-        telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
+//        telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
 
 
         telemetry.update();
