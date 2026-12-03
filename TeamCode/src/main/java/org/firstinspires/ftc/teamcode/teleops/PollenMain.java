@@ -75,7 +75,7 @@ public class PollenMain extends OpMode {
         }
 
 
-        projectionDistance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
+        projectionDistance = Math.sqrt(Math.max((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag), 0));
 
 
 //        if (gamepad1.left_trigger_pressed){
@@ -143,6 +143,8 @@ public class PollenMain extends OpMode {
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
         telemetry.addData("Decay * Camera Angle", drive.turnToHive(isRed ? 1 : 0));
+        telemetry.addData("launcher velocity", launcherClass.pollen_launcher.getVelocity());
+        telemetry.addData("target velocity", launcherClass.lastVelocity);
 
 
         telemetry.addLine("Drive Coach Information:");
