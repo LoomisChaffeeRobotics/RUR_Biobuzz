@@ -31,11 +31,14 @@ public class IndicatorLight {
 
     public void init(HardwareMap hardwareMap) {
         light = hardwareMap.get(Servo.class, "light");
-
     }
 
     public void setColor(Color color) {
         light.setPosition(color.getValue());
+    }
+
+    public void riskLevel(double risk) {
+        light.setPosition(0.500 - (risk * 0.221));
     }
 
 }
