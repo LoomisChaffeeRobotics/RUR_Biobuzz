@@ -12,11 +12,11 @@ public class FlowerBumper {
     }
 
     public void extend() {
-        bumper.setPosition(0.75);
+        bumper.setPosition(0.93);
     }
 
     public void retract() {
-        bumper.setPosition(0);
+        bumper.setPosition(0.63);
     }
 
     public void go(double pos) {

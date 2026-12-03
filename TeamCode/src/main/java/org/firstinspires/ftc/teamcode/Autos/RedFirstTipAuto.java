@@ -108,9 +108,9 @@ public class RedFirstTipAuto extends OpMode {
             });
 
     Command shootPollen = sequential(
-            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true)),
+            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
             Commands.waitMs(1000),
-            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false))
+            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, true))
     );
 
     Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
@@ -123,7 +123,7 @@ public class RedFirstTipAuto extends OpMode {
     Command stopAll = parallel(
             stopIntake,
             stopPollen,
-            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false))
+            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false))
     );
 
 
