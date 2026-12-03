@@ -35,6 +35,8 @@ public class Launcher {
     public double nectarF = -3.1;
 
     public static double feederPower = 1;
+    
+    public static int funny_quirky_power_offset = -700;
 
 
     public PIDFCoefficients pollenLauncherPIDF = new PIDFCoefficients(pollenP, pollenI, pollenD, pollenF);
@@ -135,7 +137,7 @@ public class Launcher {
 
         double rpm = launcherVelocity;
 
-        return Math.abs(rpm - targetRPM - 75) <= epsilon;
+        return Math.abs(rpm - targetRPM - funny_quirky_power_offset) <= epsilon;
     }
 
     public void toggleLauncher(int launcherID, double[] result, double epsilon, boolean toggle) {
@@ -151,14 +153,14 @@ public class Launcher {
         // N/A
 
         if (launcherID == 1) {
-            pollen_launcher.setVelocity(toggle ? result[0] + 75 : 0);
+            pollen_launcher.setVelocity(toggle ? result[0] + funny_quirky_power_offset : 0);
             pollen_servo.setPower(toggle ? -1 : 0);
         }
         else  {
-            nectar_launcher.setVelocity(toggle ? result[0] + 75 : 0);
+            nectar_launcher.setVelocity(toggle ? result[0] + funny_quirky_power_offset : 0);
             nectar_servo.setPower(toggle ? 1 : 0);
         }
-        lastVelocity = toggle ? -(result[0] + 75) : 0;
+        lastVelocity = toggle ? -(result[0] + funny_quirky_power_offset) : 0;
 
     }
 

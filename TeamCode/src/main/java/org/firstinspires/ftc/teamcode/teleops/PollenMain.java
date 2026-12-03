@@ -22,6 +22,7 @@ public class PollenMain extends OpMode {
 
     public double[] odometryConstants = {0, 0, 0};
     double distanceToAprilTag = 0;
+    double projectionDistance;
     int targetAprilTagID = 1;
 
     boolean a2Pressed = false;
@@ -65,7 +66,7 @@ public class PollenMain extends OpMode {
             launcherClass.pollen_servo.setPower(-1);
             launcherClass.turret_feeder.setPower(-1);
         }
-        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 10;
+        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 3;
         //only checks limelight every 10 loops
 
         //make sure to differentiate by color/team!!!!!!
@@ -73,8 +74,14 @@ public class PollenMain extends OpMode {
             odometry.resetYaw();
         }
 
-        double projection_distance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
 
+        projectionDistance = Math.sqrt((camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) * camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list)) ) - (camera.height_from_apriltag * camera.height_from_apriltag));
+
+
+//        if (gamepad1.left_trigger_pressed){
+//            this.init();
+//            this.loop();
+//        }
 
         intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
 
@@ -93,7 +100,7 @@ public class PollenMain extends OpMode {
                 launcherClass.interpolateLauncherPowerFromTable(
                         launcherClass.pollen_distance_list,
                         launcherClass.pollen_power_list,
-                        projection_distance,
+                        projectionDistance,
                         launcherClass.globalDelta),
                 launcherClass.globalEpsilon,
                 a2Pressed);
@@ -104,7 +111,9 @@ public class PollenMain extends OpMode {
 
         telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
+        telemetry.addData("projection distanxe shahahaha", projectionDistance);
         if (gamepad2.right_bumper) {
+
             launcherClass.feederPower += 0.001;
         }
         else if (gamepad2.left_bumper) {

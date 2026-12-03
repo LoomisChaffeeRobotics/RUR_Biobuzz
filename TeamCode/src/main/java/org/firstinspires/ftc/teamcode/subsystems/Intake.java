@@ -7,9 +7,11 @@ public class Intake {
     //Runs the Intake.
 
     public DcMotor intakeMotor;
+    public DcMotor transferMotor;
 
     public void init(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intake");
+        transferMotor = hardwareMap.get(DcMotor.class, "transferMotor");
     }
     public boolean isFull(int targetArtifacts) {
         // FUNCTIONALITY:
@@ -28,6 +30,7 @@ public class Intake {
         // returns true if it succeeded and false if it failed (e.g. was full but tried to run)
         if (condition) { // && !isFull(4)
             intakeMotor.setPower(1);
+            transferMotor.setPower(1);
             //return true;
         }
 //        else if (condition) { // isFull(4)
@@ -35,6 +38,7 @@ public class Intake {
 //        }
         else if (!condition) {
             intakeMotor.setPower(0);
+            transferMotor.setPower(0);
             //return true;
         }
 

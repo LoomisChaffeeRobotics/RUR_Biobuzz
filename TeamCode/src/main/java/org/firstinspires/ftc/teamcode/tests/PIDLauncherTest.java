@@ -4,9 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -27,12 +25,12 @@ public class PIDLauncherTest extends OpMode {
     Telemetry telemetry2 = dashboard.getTelemetry();
     boolean startPressed = false;
     double velocityNumber = 0;
-    DcMotorEx nectar_launcher;
+    DcMotorEx pollen_launcher;
 
     @Override
     public void init() {
-        nectar_launcher = hardwareMap.get(DcMotorEx.class, "nectar_launcher");
-        nectar_launcher.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        pollen_launcher = hardwareMap.get(DcMotorEx.class, "pollen_launcher");
+        pollen_launcher.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         updatePidfCoefficients();
     }
 
@@ -48,7 +46,7 @@ public class PIDLauncherTest extends OpMode {
         } else {
             velocityNumber = 0;
         }
-       nectar_launcher.setVelocity(velocityNumber);
+       pollen_launcher.setVelocity(velocityNumber);
 
 
         if (gamepad1.startWasPressed()) {
@@ -80,16 +78,16 @@ public class PIDLauncherTest extends OpMode {
             launcherF -= 0.1;
         }
 
-        telemetry2.addData("pidf cooeficients", nectar_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
+        telemetry2.addData("pidf cooeficients", pollen_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
         telemetry2.addData("Target Velocity", velocityNumber);
-        telemetry2.addData("Real Velocity", nectar_launcher.getVelocity());
+        telemetry2.addData("Real Velocity", pollen_launcher.getVelocity());
         telemetry2.addData("Motor PIDF",
-                nectar_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
+                pollen_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
 
         telemetry2.update();
-        telemetry.addData("pidf cooeficients", nectar_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
+        telemetry.addData("pidf cooeficients", pollen_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
         telemetry.addData("Target Velocity", velocityNumber);
-        telemetry.addData("Real Velocity", nectar_launcher.getVelocity());
+        telemetry.addData("Real Velocity", pollen_launcher.getVelocity());
 
         telemetry.addData("PIDLauncherTest p", launcherP);
         telemetry.addData("PIDLauncherTest i", launcherI);
@@ -98,7 +96,7 @@ public class PIDLauncherTest extends OpMode {
         telemetry.addData("Applied PIDF", "%.4f, %.4f, %.4f, %.4f",
                 appliedP, appliedI, appliedD, appliedF);
         telemetry.addData("Motor PIDF",
-                nectar_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
+                pollen_launcher.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER));
 
         telemetry.update();
     }
@@ -110,7 +108,7 @@ public class PIDLauncherTest extends OpMode {
             return;
         }
 
-        nectar_launcher.setVelocityPIDFCoefficients(launcherP, launcherI, launcherD, launcherF);
+        pollen_launcher.setVelocityPIDFCoefficients(launcherP, launcherI, launcherD, launcherF);
         appliedP = launcherP;
         appliedI = launcherI;
         appliedD = launcherD;
