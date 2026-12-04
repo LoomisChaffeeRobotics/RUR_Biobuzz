@@ -137,7 +137,6 @@ public class PollenMain extends OpMode {
             isRed = false;
         }
 
-
         //indicator light
 //        if (launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon)){
 //            light.setColor(IndicatorLight.Color.YELLOW);

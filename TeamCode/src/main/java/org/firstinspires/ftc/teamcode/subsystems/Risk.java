@@ -11,14 +11,14 @@ public class Risk {
         // you can mess around with the coefficients if its cursed bc there might be
         // a lot of yellow/orange when it shold actually be an okay good shot in theory
 
-        double angle_coefficient = 1.25;
-        double distance_coefficient = 20;
+        double angle_coefficient = .04;
+        double distance_coefficient = 0.1;
         double divisor = 100;
 
         double angle_term = angle_coefficient * angle * angle;
         double distance_term = distance_coefficient * (distance - 52) * (distance - 52);
 
-        return (-(angle_term + distance_term)/divisor) + 1 > 0 ? (-(angle_term + distance_term)/divisor) + 1 : 0;
+        return ((angle_term + distance_term)/divisor) < 1 ? ((angle_term + distance_term)/divisor) : 1;
 
     }
 
