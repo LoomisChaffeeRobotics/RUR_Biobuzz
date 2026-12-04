@@ -105,15 +105,20 @@ public class Drive {
         }
         else {
 
+            // turning to hive when cant see april tag to hive isnt consistent right now,
+            // so for now itll not let you turn to hive if tag isnt visible
+
+            return 0;
+
             //if cant see tag, use robot heading + offset as backup to find angle
-            angle = Math.abs(((normalizedYaw) - robotYawFromTag)) > 5 ? ((normalizedYaw) - robotYawFromTag) : 0;
+//            angle = Math.abs(((normalizedYaw) - robotYawFromTag)) > 5 ? ((normalizedYaw) - robotYawFromTag) : 0;
         }
 
         angle = angle > 180 ? angle - 360 : angle;
         angle = angle < -180 ? angle + 360 : angle;
         // maybe replace with PIDF soon but im too lazy
         //decay is basically just making so that the smaller the angle, the smaller the motor power so that no overshoot
-        double decayConstant = Math.min(Math.abs(angle)/200, .7);
+        double decayConstant = Math.min(Math.abs(angle)/200, 1);
 
 
         return decayConstant * Math.signum(angle);
