@@ -68,18 +68,21 @@ public class SimpleSoloAuto extends OpMode {
 
     private double[] pollenTurretPower;
 
+    //Commands
     Command runIntake = instant(() -> intake.toggleIntake(true));
 
     Command stopIntake = instant(() -> intake.toggleIntake(false));
-    //Commands
+
     Command spinUpPollen = Command.build()
             .setExecute(() -> launcherClass.toggleLauncher( pollenTurretPower, launcherClass.globalEpsilon, true))
             .setDone(() -> (launcherClass.isLauncherPowered( launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
 
     Command shootPollen = sequential(
+            runIntake,
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
             Commands.waitMs(1000),
-            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false))
+            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false)),
+            stopIntake
     );
 
     Command stopPollen = instant(() -> launcherClass.toggleLauncher( pollenTurretPower, launcherClass.globalEpsilon, false));
@@ -87,11 +90,11 @@ public class SimpleSoloAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-            runIntake,
+
             spinUpPollen,
             shootPollen,
             stopPollen,
-            stopIntake,
+
             //Shoot preloaded
 
             follow(follower, move()),
