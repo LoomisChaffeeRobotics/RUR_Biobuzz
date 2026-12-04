@@ -38,7 +38,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
-import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
 
 @Autonomous
@@ -69,12 +68,9 @@ public class SimpleSoloAuto extends OpMode {
 
     private double[] pollenTurretPower;
 
-    Command intakeOn = Command.build()
-            .setExecute(() -> intake.toggleIntake(true))
-            .setDone(() -> (intake.intakeMotor.getPower() > 0));
-    Command intakeOff = Command.build()
-            .setExecute(() -> intake.toggleIntake(false))
-            .setDone(() -> (intake.intakeMotor.getPower() == 0));
+    Command runIntake = instant(() -> intake.toggleIntake(true));
+
+    Command stopIntake = instant(() -> intake.toggleIntake(false));
     //Commands
     Command spinUpPollen = Command.build()
             .setExecute(() -> launcherClass.toggleLauncher( pollenTurretPower, launcherClass.globalEpsilon, true))
@@ -91,11 +87,11 @@ public class SimpleSoloAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-            intakeOn,
+            runIntake,
             spinUpPollen,
             shootPollen,
             stopPollen,
-            intakeOff,
+            stopIntake,
             //Shoot preloaded
 
             follow(follower, move()),
