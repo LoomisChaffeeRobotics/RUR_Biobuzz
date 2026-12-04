@@ -24,12 +24,12 @@ public class Constants {
     //uncomment when constants are done
 
     public static Follower create(HardwareMap h) {
-//       return new Follower(
-////                new PinpointLocalizer(h, localizerConfig),
-////////                new Mecanum(h, drivetrainConfig),
-////////                new Foresight(foresightConfig)
-////        );
-        return null;
+       return new Follower(
+                new PinpointLocalizer(h, localizerConfig),
+                new Mecanum(h, drivetrainConfig),
+                new Foresight(foresightConfig)
+        );
+
     }
 
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {

@@ -37,7 +37,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
+import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
 
 @Autonomous
 public class SimpleSoloAuto extends OpMode {
@@ -59,19 +61,21 @@ public class SimpleSoloAuto extends OpMode {
     public Path park() {
         return Paths.line(move, park).constant(park);
     }
+    Intake intake;
 
-
-    Launcher launcherClass;
+    PollenLauncher launcherClass;
 
     public double[] odometryConstants = {0, 0, 0};
 
     private double[] pollenTurretPower;
 
-
+    Command toggleIntake = Command.build()
+            .setExecute(() -> intake.toggleIntake(true))
+            .setDone(() -> (intake.intakeMotor.isBusy()));
     //Commands
     Command spinUpPollen = Command.build()
-            .setExecute(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, true))
-            .setDone(() -> (launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
+            .setExecute(() -> launcherClass.toggleLauncher( pollenTurretPower, launcherClass.globalEpsilon, true))
+            .setDone(() -> (launcherClass.isLauncherPowered( launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
 
     Command shootPollen = sequential(
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
@@ -79,12 +83,12 @@ public class SimpleSoloAuto extends OpMode {
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false))
     );
 
-    Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
+    Command stopPollen = instant(() -> launcherClass.toggleLauncher( pollenTurretPower, launcherClass.globalEpsilon, false));
 
 
     private Command autoRoutine() {
         return sequential(
-
+            toggleIntake,
             spinUpPollen,
             shootPollen,
             stopPollen,
@@ -104,10 +108,12 @@ public class SimpleSoloAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        intake = new Intake();
+        intake.init(hardwareMap);
 
-        launcherClass = new Launcher();
+        launcherClass = new PollenLauncher();
         launcherClass.init(hardwareMap);
-        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
+        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
                 52,
