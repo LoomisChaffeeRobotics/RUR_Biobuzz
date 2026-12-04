@@ -151,7 +151,7 @@ public class ShootBumpAuto extends OpMode {
         pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
-                52,
+                54.87,
                 launcherClass.globalDelta);
 
     }

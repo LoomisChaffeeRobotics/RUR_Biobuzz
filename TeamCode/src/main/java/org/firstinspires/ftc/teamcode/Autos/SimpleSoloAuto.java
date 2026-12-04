@@ -47,7 +47,7 @@ public class SimpleSoloAuto extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     //Poses
-    private final Pose start = poseFactory.of(56, 8.9741, 90);
+    private final Pose start = poseFactory.of(56, 9, 90);
     private final Pose move = poseFactory.of(9, 65, 0);
     private final Pose park = poseFactory.of(9, 95, 0);
 
@@ -119,7 +119,7 @@ public class SimpleSoloAuto extends OpMode {
         pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
-                52,
+                54.87,
                 launcherClass.globalDelta);
 
     }

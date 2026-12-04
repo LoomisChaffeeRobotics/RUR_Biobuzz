@@ -96,7 +96,7 @@ public class RedSecondTipAuto extends OpMode {
             spinupwheel,
                 waitUntil(() -> //wait based on limelight
                         camera.getDistanceFromAprilTag(camera.red_cluster_list)
-                                >= 48
+                                > 64
                 ),
                 shoot,
                 follow(follower, leave()),
@@ -120,7 +120,7 @@ public class RedSecondTipAuto extends OpMode {
                 1,
                 launcher.pollen_distance_list,
                 launcher.pollen_power_list,
-                52,
+                54.87,
                 launcher.globalDelta
         );
     }

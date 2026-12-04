@@ -118,7 +118,7 @@ public class RedFirstTipAuto extends OpMode {
     Command runIntake = instant(() -> intake.toggleIntake(true));
     Command stopIntake = instant(() -> intake.toggleIntake(false));
 
-    Command waitForHive = waitUntil(() -> cameraClass.getDistanceFromAprilTag(cameraClass.red_audience_list) > 50); // change to hive distance when up +- some error
+    Command waitForHive = waitUntil(() -> cameraClass.getDistanceFromAprilTag(cameraClass.red_audience_list) > 64);
 
     Command stopAll = parallel(
             stopIntake,
@@ -177,7 +177,7 @@ public class RedFirstTipAuto extends OpMode {
         pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
-                52,
+                54.87,
                 launcherClass.globalDelta);
 
     }
