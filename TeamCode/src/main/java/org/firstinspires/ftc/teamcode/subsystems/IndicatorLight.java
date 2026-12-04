@@ -7,6 +7,8 @@ public class IndicatorLight {
 
     Servo light;
 
+    public double current_position = 0.666;
+
     public enum Color {
         OFF(0),
         RED(0.279),
@@ -30,16 +32,23 @@ public class IndicatorLight {
     }
 
     public void init(HardwareMap hardwareMap) {
+
         light = hardwareMap.get(Servo.class, "light");
+
+        light.setPosition(0.666);
     }
 
     public void setColor(Color color) {
+
         light.setPosition(color.getValue());
+        current_position = color.getValue();
     }
 
     public void riskLevel(double risk) {
 
         light.setPosition(0.500 - (risk * 0.221));
+
+        current_position = 0.500 - (risk * 0.221);
     }
 
 }

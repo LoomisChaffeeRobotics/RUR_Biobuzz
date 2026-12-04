@@ -118,7 +118,7 @@ public class Drive {
         angle = angle < -180 ? angle + 360 : angle;
         // maybe replace with PIDF soon but im too lazy
         //decay is basically just making so that the smaller the angle, the smaller the motor power so that no overshoot
-        double decayConstant = Math.min(Math.abs(angle)/200, 1);
+        double decayConstant = Math.min(Math.abs(angle)/150, 1);
 
 
         return decayConstant * Math.signum(angle);

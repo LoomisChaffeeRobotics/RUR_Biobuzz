@@ -47,6 +47,7 @@ public class IndicatorLightTesting extends OpMode {
             light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list), camera.getDistanceFromAprilTag(camera.red_cluster_list)));
         }
 
+        telemetry.addData("light pos", light.current_position);
 
     }
 

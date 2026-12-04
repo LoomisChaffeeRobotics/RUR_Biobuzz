@@ -72,7 +72,7 @@ public class PollenMain extends OpMode {
             intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
 
         }
-        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 3;
+        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 5;
         //only checks limelight every 10 loops
 
         //make sure to differentiate by color/team!!!!!!
