@@ -37,6 +37,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
 @Autonomous
@@ -62,6 +63,7 @@ public class SimpleSoloAuto extends OpMode {
 
 
     Launcher launcherClass;
+    Intake intake;
 
     public double[] odometryConstants = {0, 0, 0};
 
@@ -75,8 +77,10 @@ public class SimpleSoloAuto extends OpMode {
 
     Command shootPollen = sequential(
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
+            instant(() -> intake.toggleIntake(true)),
             Commands.waitMs(1000),
-            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false))
+            instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false)),
+            instant(() -> intake.toggleIntake(true))
     );
 
     Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
@@ -107,6 +111,10 @@ public class SimpleSoloAuto extends OpMode {
 
         launcherClass = new Launcher();
         launcherClass.init(hardwareMap);
+
+        intake = new Intake();
+        intake.init(hardwareMap);
+
         pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
