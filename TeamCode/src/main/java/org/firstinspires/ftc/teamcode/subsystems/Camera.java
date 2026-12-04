@@ -110,8 +110,9 @@ public class Camera {
                         z / matchingTagCount
                 };
             }
+
+            canSeeTag = false;
         }
-        canSeeTag = false;
         return new double[]{0, 0, 0};
     }
 

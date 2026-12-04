@@ -81,7 +81,8 @@ public class Drive {
         int[] cluster_list = colorID == 1 ? cameraClass.red_cluster_list : cameraClass.blue_cluster_list;
 
         // angle assumes y is up/down, x is left/right
-        double angle = Math.abs(cameraClass.getAprilTagAngle(cluster_list)) > 5 ? cameraClass.getAprilTagAngle(cluster_list) : 0;
+        double raw_angle = cameraClass.getAprilTagAngle(cluster_list);
+        double angle = Math.abs(raw_angle) > 5 ? raw_angle : 0;
 
         // MUST add +angle to get the target yaw
         // -- > targetYaw = yaw + angle;
