@@ -38,6 +38,7 @@ public class IndicatorLight {
     }
 
     public void riskLevel(double risk) {
+
         light.setPosition(0.500 - (risk * 0.221));
     }
 

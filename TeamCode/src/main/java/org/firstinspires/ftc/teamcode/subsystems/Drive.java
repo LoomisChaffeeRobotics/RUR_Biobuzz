@@ -100,7 +100,7 @@ public class Drive {
 
 
             if (Math.abs(angle) < 60) {
-                robotYawFromTag = normalizedYaw - angle;
+                robotYawFromTag = normalizedYaw - raw_angle;
             }
         }
         else {

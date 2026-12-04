@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.tests;
 
+import org.firstinspires.ftc.teamcode.subsystems.Camera;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorLight;
+import org.firstinspires.ftc.teamcode.subsystems.Risk;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -9,13 +11,15 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class IndicatorLightTesting extends OpMode {
 
     IndicatorLight light;
-
+    Camera camera;
 
 
     public void init(){
 
         light = new IndicatorLight();
         light.init(hardwareMap);
+        camera = new Camera();
+        camera.init(hardwareMap, new double[]{0, 0, 0});
 
     }
 
@@ -39,6 +43,10 @@ public class IndicatorLightTesting extends OpMode {
         } else {
             light.setColor(IndicatorLight.Color.OFF);
         }
+        if (gamepad1.right_trigger_pressed) {
+            light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list), camera.getDistanceFromAprilTag(camera.red_cluster_list)));
+        }
+
 
     }
 
