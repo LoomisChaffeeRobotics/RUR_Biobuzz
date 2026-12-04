@@ -80,7 +80,7 @@ public class SimpleSoloAuto extends OpMode {
     Command shootPollen = sequential(
             runIntake,
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
-            Commands.waitMs(1000),
+            Commands.waitMs(2000),
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false)),
             stopIntake
     );

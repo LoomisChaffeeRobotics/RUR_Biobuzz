@@ -109,7 +109,7 @@ public class RedFirstTipAuto extends OpMode {
 
     Command shootPollen = sequential(
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
-            Commands.waitMs(1000),
+            Commands.waitMs(2000),
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, true))
     );
 
