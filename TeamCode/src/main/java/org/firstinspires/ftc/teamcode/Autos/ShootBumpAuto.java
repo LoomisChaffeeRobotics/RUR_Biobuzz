@@ -104,6 +104,10 @@ public class ShootBumpAuto extends OpMode {
 
     Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
 
+    Command extend = instant(() -> bumper.extend());
+
+    Command retract = instant(() -> bumper.retract());
+
 
     private Command autoRoutine() {
         return sequential(
@@ -114,9 +118,14 @@ public class ShootBumpAuto extends OpMode {
                 //Shoot preloaded
 
                 follow(follower, cross()),
+
+                extend,
+
                 follow(follower, set()),
 
                 repeat(sequential(follow(follower, bump()), follow(follower, wrap())),4),
+
+                retract,
 
                 follow(follower, park())
 
