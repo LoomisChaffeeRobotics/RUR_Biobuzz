@@ -35,7 +35,9 @@ public class IndicatorLight {
 
         light = hardwareMap.get(Servo.class, "light");
 
-        light.setPosition(0.666);
+        light.setPosition(0.3);
+
+        current_position = 0.3;
     }
 
     public void setColor(Color color) {
@@ -49,6 +51,11 @@ public class IndicatorLight {
         light.setPosition(0.500 - (risk * 0.221));
 
         current_position = 0.500 - (risk * 0.221);
+    }
+
+    public void increase(double a) {
+        current_position += a;
+        light.setPosition(current_position);
     }
 
 }
