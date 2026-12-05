@@ -72,7 +72,7 @@ public class PollenMain extends OpMode {
             intake.toggleIntake(gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed);
 
         }
-        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 5;
+        camera.loopsSinceCheck = (camera.loopsSinceCheck + 1) % 10;
         //only checks limelight every 10 loops
 
         //make sure to differentiate by color/team!!!!!!
@@ -119,13 +119,13 @@ public class PollenMain extends OpMode {
 //        telemetry.addData("current camera change angle:", camera.getAprilTagAngle(isRed ? camera.red_cluster_list : camera.blue_cluster_list));
         telemetry.addData("robot angle", odometry.getRobotAngle());
         telemetry.addData("projection distanxe shahahaha", projectionDistance);
-        if (gamepad2.right_bumper) {
-
-            launcherClass.feederPower += 0.001;
-        }
-        else if (gamepad2.left_bumper) {
-            launcherClass.feederPower -= 0.001;
-        }
+//        if (gamepad2.right_bumper) {
+//
+//            launcherClass.feederPower += 0.001;
+//        }
+//        else if (gamepad2.left_bumper) {
+//            launcherClass.feederPower -= 0.001;
+//        }
 
         //feeder for turret
         launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, gamepad2.y, gamepad2.x);
