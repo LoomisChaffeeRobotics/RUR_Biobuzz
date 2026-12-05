@@ -57,9 +57,9 @@ public class SimpleSoloAuto extends OpMode {
         return Paths.line(start, move).linear(start, move);
     }
 
-    public Path park() {
-        return Paths.line(move, park).constant(park);
-    }
+//    public Path park() {
+//        return Paths.line(move, park).constant(park);
+//    }
     Intake intake;
 
     PollenLauncher launcherClass;
@@ -80,7 +80,7 @@ public class SimpleSoloAuto extends OpMode {
     Command shootPollen = sequential(
             runIntake,
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
-            Commands.waitMs(2000),
+            Commands.waitMs(5000),
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false)),
             stopIntake
     );
@@ -97,8 +97,8 @@ public class SimpleSoloAuto extends OpMode {
 
             //Shoot preloaded
 
-            follow(follower, move()),
-            follow(follower, park())
+            follow(follower, move())
+//            follow(follower, park())
             //Move
 
         );
@@ -107,8 +107,10 @@ public class SimpleSoloAuto extends OpMode {
 
     @Override
     public void init() {
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
+
         follower.setPose(start);
         follower.update();
         intake = new Intake();
