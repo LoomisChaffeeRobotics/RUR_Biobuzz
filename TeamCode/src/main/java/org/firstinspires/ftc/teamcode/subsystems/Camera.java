@@ -46,7 +46,7 @@ public class Camera {
 
     public void init(HardwareMap hardwareMap, double[] odometryParameters) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.setPollRateHz(50);
+        limelight.setPollRateHz(100);
         limelight.pipelineSwitch(0);
         limelight.start();
 //        odometry = new Odometry();

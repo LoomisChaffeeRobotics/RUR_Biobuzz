@@ -38,7 +38,7 @@ public class ShootOnlyAuto extends OpMode {
     Command shootPollen = sequential(
             runIntake,
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
-            Commands.waitMs(2000),
+            Commands.waitMs(5000),
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false)),
             stopIntake
     );
