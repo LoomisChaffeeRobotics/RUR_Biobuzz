@@ -5,9 +5,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Camera;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
+import org.firstinspires.ftc.teamcode.subsystems.IndicatorLight;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
+import org.firstinspires.ftc.teamcode.subsystems.Risk;
 
 @TeleOp
 public class PollenMain extends OpMode {
@@ -18,7 +20,7 @@ public class PollenMain extends OpMode {
     PollenLauncher launcherClass;
     Camera camera;
     Odometry odometry;
-    //IndicatorLight light;
+    IndicatorLight light;
 
     public double[] odometryConstants = {0, 0, 0};
     double distanceToAprilTag = 0;
@@ -56,8 +58,8 @@ public class PollenMain extends OpMode {
         odometry = new Odometry();
         odometry.init(hardwareMap, odometryConstants);
 
-        //light = new IndicatorLight();
-        //light.init(hardwareMap);
+        light = new IndicatorLight();
+        light.init(hardwareMap);
     }
 
     @Override
@@ -137,14 +139,7 @@ public class PollenMain extends OpMode {
             isRed = false;
         }
 
-        //indicator light
-//        if (launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon)){
-//            light.setColor(IndicatorLight.Color.YELLOW);
-//        } else if (launcherClass.isLauncherPowered(2, launcherClass.targetRPMList[1], launcherClass.globalEpsilon)){
-//            light.setColor(isRed ? IndicatorLight.Color.RED : IndicatorLight.Color.BLUE);
-//        } else {
-//            light.setColor(IndicatorLight.Color.OFF);
-//        }
+        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),50));
 
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
