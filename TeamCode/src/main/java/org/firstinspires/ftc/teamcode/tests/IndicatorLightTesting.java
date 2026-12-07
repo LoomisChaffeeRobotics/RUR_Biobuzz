@@ -11,15 +11,15 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class IndicatorLightTesting extends OpMode {
 
     IndicatorLight light;
-    Camera camera;
+//    Camera camera;
 
 
     public void init(){
 
         light = new IndicatorLight();
         light.init(hardwareMap);
-        camera = new Camera();
-        camera.init(hardwareMap, new double[]{0, 0, 0});
+//        camera = new Camera();
+//        camera.init(hardwareMap, new double[]{0, 0, 0});
 
     }
 
@@ -46,9 +46,9 @@ public class IndicatorLightTesting extends OpMode {
 //        if (gamepad1.right_trigger_pressed) {
 //            light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list), camera.getDistanceFromAprilTag(camera.red_cluster_list)));
 //        }
-        light.increase(0.0003);
+//        light.increase(0.0003);
 
-        telemetry.addData("light pos", light.current_position);
+//        telemetry.addData("light pos", light.current_position);
 
     }
 
