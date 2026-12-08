@@ -98,7 +98,7 @@ public class SimpleSoloAuto extends OpMode {
 
             //Shoot preloaded
 
-            follow(follower, move())
+            follow(follower, move()),
             follow(follower, park())
             //Move
 
