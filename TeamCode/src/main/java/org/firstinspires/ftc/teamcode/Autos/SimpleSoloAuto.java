@@ -57,9 +57,10 @@ public class SimpleSoloAuto extends OpMode {
         return Paths.line(start, move).linear(start, move);
     }
 
-//    public Path park() {
-//        return Paths.line(move, park).constant(park);
-//    }
+    public Path park() {
+        return Paths.line(move, park).constant(park);
+    }
+
     Intake intake;
 
     PollenLauncher launcherClass;
@@ -98,7 +99,7 @@ public class SimpleSoloAuto extends OpMode {
             //Shoot preloaded
 
             follow(follower, move())
-//            follow(follower, park())
+            follow(follower, park())
             //Move
 
         );
