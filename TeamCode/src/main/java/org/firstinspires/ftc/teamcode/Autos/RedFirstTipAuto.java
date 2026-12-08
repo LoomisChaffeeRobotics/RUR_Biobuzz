@@ -13,6 +13,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.Camera;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -90,7 +92,7 @@ public class RedFirstTipAuto extends OpMode {
 
 
     Intake intake;
-    Launcher launcherClass;
+    PollenLauncher launcherClass;
     Camera cameraClass;
 
     public double[] odometryConstants = {0, 0, 0};
@@ -101,10 +103,10 @@ public class RedFirstTipAuto extends OpMode {
     //Commands
     Command spinUpPollen = Command.build()
             .setExecute(() -> {
-                launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, true);
+                launcherClass.toggleLauncher(pollenTurretPower, launcherClass.globalEpsilon, true);
             })
             .setDone(() -> {
-                return(launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
+                return(launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
             });
 
     Command shootPollen = sequential(
@@ -113,7 +115,7 @@ public class RedFirstTipAuto extends OpMode {
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, true))
     );
 
-    Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
+    Command stopPollen = instant(() -> launcherClass.toggleLauncher(pollenTurretPower, launcherClass.globalEpsilon, false));
 
     Command runIntake = instant(() -> intake.toggleIntake(true));
     Command stopIntake = instant(() -> intake.toggleIntake(false));
@@ -170,11 +172,11 @@ public class RedFirstTipAuto extends OpMode {
 
         intake = new Intake();
         intake.init(hardwareMap);
-        launcherClass = new Launcher();
+        launcherClass = new PollenLauncher();
         launcherClass.init(hardwareMap);
         cameraClass = new Camera();
         cameraClass.init(hardwareMap, odometryConstants);
-        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
+        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
                 54.87,
