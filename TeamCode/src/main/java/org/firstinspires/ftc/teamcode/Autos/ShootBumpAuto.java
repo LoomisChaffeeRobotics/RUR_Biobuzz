@@ -40,6 +40,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerBumper;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
+import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
 
 @Autonomous
 public class ShootBumpAuto extends OpMode {
@@ -83,7 +84,7 @@ public class ShootBumpAuto extends OpMode {
 
 
 
-    Launcher launcherClass;
+    PollenLauncher launcherClass;
     FlowerBumper bumper;
 
     public double[] odometryConstants = {0, 0, 0};
@@ -93,8 +94,8 @@ public class ShootBumpAuto extends OpMode {
 
     //Commands
     Command spinUpPollen = Command.build()
-            .setExecute(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, true))
-            .setDone(() -> (launcherClass.isLauncherPowered(1, launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
+            .setExecute(() -> launcherClass.toggleLauncher(pollenTurretPower, launcherClass.globalEpsilon, true))
+            .setDone(() -> (launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon)));
 
     Command shootPollen = sequential(
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, true, true)),
@@ -102,7 +103,7 @@ public class ShootBumpAuto extends OpMode {
             instant(() -> launcherClass.feedLauncher(launcherClass.targetRPMList, launcherClass.globalEpsilon, false, false))
     );
 
-    Command stopPollen = instant(() -> launcherClass.toggleLauncher(1, pollenTurretPower, launcherClass.globalEpsilon, false));
+    Command stopPollen = instant(() -> launcherClass.toggleLauncher(pollenTurretPower, launcherClass.globalEpsilon, false));
 
     Command extend = instant(() -> bumper.extend());
 
@@ -142,13 +143,13 @@ public class ShootBumpAuto extends OpMode {
         follower.setPose(start);
         follower.update();
 
-        launcherClass = new Launcher();
+        launcherClass = new PollenLauncher();
         launcherClass.init(hardwareMap);
 
         bumper = new FlowerBumper();
         bumper.init(hardwareMap);
 
-        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(1,
+        pollenTurretPower = launcherClass.interpolateLauncherPowerFromTable(
                 launcherClass.pollen_distance_list,
                 launcherClass.pollen_power_list,
                 54.87,

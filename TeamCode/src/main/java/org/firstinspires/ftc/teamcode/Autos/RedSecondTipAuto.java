@@ -12,6 +12,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Camera;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.PollenLauncher;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -46,7 +48,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 @Autonomous
 public class RedSecondTipAuto extends OpMode {
 
-    Launcher launcher;
+    PollenLauncher launcher;
 
     Camera camera;
 
@@ -76,13 +78,13 @@ public class RedSecondTipAuto extends OpMode {
     Command spinupwheel = Command.build()
             .setExecute(() -> {
                 launcher.toggleLauncher(
-                        1, turretPower,
+                        turretPower,
                         launcher.globalEpsilon,
                         true);
             })
 
             .setDone(() -> {
-                return(launcher.isLauncherPowered(1, RPM[0], launcher.globalEpsilon));
+                return(launcher.isLauncherPowered(RPM[0], launcher.globalEpsilon));
             });
 
     Command shoot = sequential(
@@ -111,13 +113,12 @@ public class RedSecondTipAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-        launcher = new Launcher();
+        launcher = new PollenLauncher();
         launcher.init(hardwareMap);
         camera = new Camera();
         camera.init(hardwareMap, new double[]{0, 0, 0});
 
         turretPower = launcher.interpolateLauncherPowerFromTable(
-                1,
                 launcher.pollen_distance_list,
                 launcher.pollen_power_list,
                 54.87,
