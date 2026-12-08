@@ -139,7 +139,7 @@ public class PollenMain extends OpMode {
             isRed = false;
         }
 
-        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),50));
+        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list))));
 
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
@@ -147,11 +147,16 @@ public class PollenMain extends OpMode {
         telemetry.addData("launcher velocity", launcherClass.pollen_launcher.getVelocity());
         telemetry.addData("target velocity", launcherClass.lastVelocity);
 
+        telemetry.addLine();
+        telemetry.addLine();
 
         telemetry.addLine("Drive Coach Information:");
 
+        telemetry.addLine();
+
         telemetry.addData("Team: ", (isRed ? "Red" : "Blue"));
-        telemetry.addData("Pollen Turret Up to Speed: ", launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
+        telemetry.addData("Turret On: ", a2Pressed);
+        telemetry.addData("Turret Up to Speed: ", launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon));
 //        telemetry.addData("Angle Offset: ", camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)));
 
 
