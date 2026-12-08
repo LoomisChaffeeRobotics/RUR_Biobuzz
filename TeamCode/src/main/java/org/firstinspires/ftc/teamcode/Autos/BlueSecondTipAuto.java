@@ -95,7 +95,7 @@ public class BlueSecondTipAuto extends OpMode {
         return sequential(
             spinupwheel,
                 waitUntil(() -> //wait based on limelight
-                        camera.getDistanceFromAprilTag(camera.red_cluster_list)
+                        camera.getDistanceFromAprilTag(camera.blue_cluster_list)
                                 > 64
                 ),
                 shoot,
