@@ -7,6 +7,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Drive;
+import org.firstinspires.ftc.teamcode.subsystems.Odometry;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -31,14 +34,17 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 // No difference by alliance
 
 @Autonomous
-public class ParkAuto extends OpMode {
 
+public class ParkAuto extends OpMode {
+    Odometry odometry;
+
+    public double[] odometryConstants = {12, 132, 0};
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     //Poses
-    private final Pose start = poseFactory.of(12, 132, 90);
-    private final Pose path1 = poseFactory.of(12, 122.5, 0);
+    private final Pose start = poseFactory.of(12, 132, 0);
+    private final Pose path1 = poseFactory.of(25, 132, 0);
 
 
     //Paths
@@ -59,7 +65,8 @@ public class ParkAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-
+        odometry = new Odometry();
+        odometry.init(hardwareMap, odometryConstants);
     }
 
     @Override
@@ -72,6 +79,10 @@ public class ParkAuto extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+
+        telemetry.addData("x: ", odometry.getRobotPosition()[0]);
+        telemetry.addData("y: ", odometry.getRobotPosition()[1]);
+        telemetry.addData("heading: ", odometry.getRobotAngle());
 
     }
 

@@ -5,6 +5,7 @@ import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.Tuner;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.pedro.procedures.ForesightTuner;
@@ -21,8 +22,11 @@ public class Tuning {
     }
 
 
-    
 
+    @Tuner
+    public static Procedure mecanumTuner() {
+        return new MecanumTuner();
+    }
     @Tuner
     public static Procedure pinpointTuner() {
         return new PinpointTuner();

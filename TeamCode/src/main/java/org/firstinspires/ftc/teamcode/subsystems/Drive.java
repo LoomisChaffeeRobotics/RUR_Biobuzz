@@ -34,8 +34,8 @@ public class Drive {
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        cameraClass = new Camera();
-        cameraClass.init(hardwareMap, new double[] {0, 0, 0});
+        //cameraClass = new Camera();
+        //cameraClass.init(hardwareMap, new double[] {0, 0, 0});
     }
     public void driveTankDrive(double leftStick, double rightStick) {
 
@@ -77,53 +77,53 @@ public class Drive {
     }
 
     public double turnToHive(int colorID) {
-
-        int[] cluster_list = colorID == 1 ? cameraClass.red_cluster_list : cameraClass.blue_cluster_list;
-
-        // angle assumes y is up/down, x is left/right
-        double raw_angle = cameraClass.getAprilTagAngle(cluster_list);
-        double angle = Math.abs(raw_angle) > 2 ? raw_angle : 0;
-
-        // MUST add +angle to get the target yaw
-        // -- > targetYaw = yaw + angle;
-
-        double normalizedYaw = 0;
-
-        normalizedYaw = currentYaw;
-
-        if (currentYaw > 180) {normalizedYaw = currentYaw - 360;}
-        if (currentYaw < -180) {normalizedYaw = currentYaw + 360;}
-
-        if (cameraClass.canSeeTag) {
-
-            // if can see tag, find the offset between robot heading and april tag calcuated angle
-
-
-            if (Math.abs(angle) < 60) {
-                robotYawFromTag = normalizedYaw - raw_angle;
-            }
-        }
-        else {
-
-            // turning to hive when cant see april tag to hive isnt consistent right now,
-            // so for now itll not let you turn to hive if tag isnt visible
-
+//
+//        int[] cluster_list = colorID == 1 ? cameraClass.red_cluster_list : cameraClass.blue_cluster_list;
+//
+//        // angle assumes y is up/down, x is left/right
+//        double raw_angle = cameraClass.getAprilTagAngle(cluster_list);
+//        double angle = Math.abs(raw_angle) > 2 ? raw_angle : 0;
+//
+//        // MUST add +angle to get the target yaw
+//        // -- > targetYaw = yaw + angle;
+//
+//        double normalizedYaw = 0;
+//
+//        normalizedYaw = currentYaw;
+//
+//        if (currentYaw > 180) {normalizedYaw = currentYaw - 360;}
+//        if (currentYaw < -180) {normalizedYaw = currentYaw + 360;}
+//
+//        if (cameraClass.canSeeTag) {
+//
+//            // if can see tag, find the offset between robot heading and april tag calcuated angle
+//
+//
+//            if (Math.abs(angle) < 60) {
+//                robotYawFromTag = normalizedYaw - raw_angle;
+//            }
+//        }
+//        else {
+//
+//            // turning to hive when cant see april tag to hive isnt consistent right now,
+//            // so for now itll not let you turn to hive if tag isnt visible
+//
             return 0;
-
-            //if cant see tag, use robot heading + offset as backup to find angle
-//            angle = Math.abs(((normalizedYaw) - robotYawFromTag)) > 5 ? ((normalizedYaw) - robotYawFromTag) : 0;
-        }
-
-        angle = angle > 180 ? angle - 360 : angle;
-        angle = angle < -180 ? angle + 360 : angle;
-        // maybe replace with PIDF soon but im too lazy
-        //decay is basically just making so that the smaller the angle, the smaller the motor power so that no overshoot
-        double decayConstant = Math.min((Math.abs(angle) > 10 ? (Math.abs(angle)/150) + 0.1 : (Math.abs(angle)/90)), 1);
-//        double decayConstant = Math.min(Math.abs(angle)/150, .7);
-
-
-        return decayConstant * Math.signum(angle);
-
+//
+//            //if cant see tag, use robot heading + offset as backup to find angle
+////            angle = Math.abs(((normalizedYaw) - robotYawFromTag)) > 5 ? ((normalizedYaw) - robotYawFromTag) : 0;
+//        }
+//
+//        angle = angle > 180 ? angle - 360 : angle;
+//        angle = angle < -180 ? angle + 360 : angle;
+//        // maybe replace with PIDF soon but im too lazy
+//        //decay is basically just making so that the smaller the angle, the smaller the motor power so that no overshoot
+//        double decayConstant = Math.min((Math.abs(angle) > 10 ? (Math.abs(angle)/150) + 0.1 : (Math.abs(angle)/90)), 1);
+////        double decayConstant = Math.min(Math.abs(angle)/150, .7);
+//
+//
+//        return decayConstant * Math.signum(angle);
+//
     }
 
 }

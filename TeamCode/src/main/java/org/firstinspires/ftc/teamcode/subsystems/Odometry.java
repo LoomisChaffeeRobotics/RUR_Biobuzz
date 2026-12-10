@@ -12,6 +12,7 @@ public class Odometry {
     //Class tracks the robot's position, orientation, and velocity.
 
     GoBildaPinpointDriver pinpoint;
+
     //The odometry sensor is named "pinpoint".
     public double resetOffsetDegrees = 0;
 
@@ -26,14 +27,14 @@ public class Odometry {
         //Configure the odometry sensor as "pinpoint".
 
         //Tracking Point at Center of Robot.
-        double xOffset = -4;
-        double yOffset = 6.5;
+        double xOffset = -3.265440933347687;
+        double yOffset = -4.302165114034818;
         //xOffset = Sensor tracking forward/backword movement's distance in inches to the left from the center.
         //yOffset = Sensor tracking left/right movement's distance in inches to the front from the center.
 
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpoint.setOffsets(xOffset, yOffset, DistanceUnit.INCH);
-        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.REVERSED);
         //Setting Basic Information for Sensor.
 
         pinpoint.resetPosAndIMU();
