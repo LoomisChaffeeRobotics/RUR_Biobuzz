@@ -36,7 +36,6 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 @Autonomous
 
 public class ParkAuto extends OpMode {
-    Odometry odometry;
 
     public double[] odometryConstants = {12, 132, 0};
     private Follower follower;
@@ -47,7 +46,7 @@ public class ParkAuto extends OpMode {
     private final Pose path1 = poseFactory.of(25, 132, 0);
 
 
-    //Paths
+    //Paths/
     public Path park() {
         return Paths.line(start, path1).constant(path1);
     }
@@ -65,8 +64,6 @@ public class ParkAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-        odometry = new Odometry();
-        odometry.init(hardwareMap, odometryConstants);
     }
 
     @Override
@@ -80,9 +77,9 @@ public class ParkAuto extends OpMode {
         follower.update();
         Scheduler.execute();
 
-        telemetry.addData("x: ", odometry.getRobotPosition()[0]);
-        telemetry.addData("y: ", odometry.getRobotPosition()[1]);
-        telemetry.addData("heading: ", odometry.getRobotAngle());
+        telemetry.addData("x: ", follower.pose().x());
+        telemetry.addData("y: ", follower.pose().y());
+        telemetry.addData("heading: ", follower.pose().heading());
 
     }
 
