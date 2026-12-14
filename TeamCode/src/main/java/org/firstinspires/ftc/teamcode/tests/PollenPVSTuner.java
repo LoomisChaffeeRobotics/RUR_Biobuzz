@@ -6,8 +6,6 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.subsystems.pollenPVSTest;
-
 /**
  * Dashboard: tune kP/kV/kS, ticksPerSecondPerRPM, threshold and tolerance under
  * pollenPVSTest. Target controls below are live under PollenPVSTuner.
