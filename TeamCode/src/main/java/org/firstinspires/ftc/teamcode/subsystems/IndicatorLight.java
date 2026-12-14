@@ -24,6 +24,23 @@ public class IndicatorLight {
 
     }
 
+    public static double calculateRisk(double angle, double distance) {
+
+        //this just does the risk formula; its bounded from [0, 1] inclusive so its all good
+        // you can mess around with the coefficients if its cursed bc there might be
+        // a lot of yellow/orange when it shold actually be an okay good shot in theory
+
+        double angle_coefficient = .04;
+        double distance_coefficient = 0.1;
+        double divisor = 100;
+
+        double angle_term = angle_coefficient * angle * angle;
+        double distance_term = distance_coefficient * (distance - 52) * (distance - 52);
+
+        return ((angle_term + distance_term)/divisor) < 1 ? ((angle_term + distance_term)/divisor) : 1;
+
+    }
+
 //    public void setLight2(double Pos) {
 //
 //        light2.setPosition(Pos);
