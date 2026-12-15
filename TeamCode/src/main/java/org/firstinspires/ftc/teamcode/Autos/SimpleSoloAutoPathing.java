@@ -28,7 +28,7 @@ public class SimpleSoloAutoPathing extends OpMode {
 
     //Poses
     private final Pose start = poseFactory.of(56, 9, 90);
-    private final Pose move = poseFactory.of(9, 65, 0);
+    private final Pose move = poseFactory.of(12, 65, 0);
     private final Pose park = poseFactory.of(9, 95, 0);
 
 
