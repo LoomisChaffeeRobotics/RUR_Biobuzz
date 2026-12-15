@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.deadline;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -39,34 +42,36 @@ public class ComplexPathingTest extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56,9,90);
-    private final Pose path1 = poseFactory.of(12,30,255);
-    private final Pose path2 = poseFactory.of(9,9,270);
-    private final Pose path3 = poseFactory.of(24,87,270);
-    private final Pose path4 = poseFactory.of(63,135,270);
-    private final Pose path5 = poseFactory.of(56,120,0);
-    private final Pose path6 = poseFactory.of(12,124,0);
+    private final Pose pose1 = poseFactory.of(12,30,255);
+    private final Pose pose2 = poseFactory.of(9,9,270);
+    private final Pose pose3 = poseFactory.of(24,87,270);
+    private final Pose pose4 = poseFactory.of(63,135,270);
+    private final Pose pose5 = poseFactory.of(56,120,0);
+    private final Pose pose6 = poseFactory.of(12,124,0);
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.line(start, pose1).linear(start, pose1);
     }
     public Path path2() {
-        return Paths.line(path1, path2).linear(path1, path2);
+        return Paths.line(pose1, pose2).linear(pose1, pose2);
     }
     public Path path3() {
-        return Paths.line(path2, path3).linear(path2, path3);
+        return Paths.line(pose2, pose3).linear(pose2, pose3);
     }
     public Path path4() {
-        return Paths.line(path3, path4).linear(path3, path4);
+        return Paths.line(pose3, pose4).linear(pose3, pose4);
     }
     public Path path5() {
-        return Paths.line(path4, path5).linear(path4, path5);
+        return Paths.line(pose4, pose5).linear(pose4, pose5);
     }
     public Path path6() {
-        return Paths.line(path5, path6).linear(path5, path6);
+        return Paths.line(pose5, pose6).linear(pose5, pose6);
     }
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                follow(follower, path2()),
+                race(
+                    waitMs(4000),
+                    follow(follower, path2())),
                 follow(follower, path3()),
                 follow(follower, path4()),
                 follow(follower, path5()),

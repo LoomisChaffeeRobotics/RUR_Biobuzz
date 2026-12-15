@@ -31,6 +31,7 @@ public class IndicatorLight {
 
     }
 
+
     public static double calculateRisk(double angle, double distance) {
 
         //this just does the risk formula; its bounded from [0, 1] inclusive so its all good
