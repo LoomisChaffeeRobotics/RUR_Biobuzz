@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.teleops;
+package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -140,6 +140,16 @@ public class PollenMain extends OpMode {
         }
 
 //        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list))));
+
+//        if (a2Pressed){
+//            if (launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon)){
+//                light.setLight2(0.611);
+//            } else {
+//                light.setLight2(0.722);
+//            }
+//        } else {
+//            light.setLight2(0);
+//        }
 
 
         telemetry.addData("Feeder Power: ", launcherClass.feederPower);
