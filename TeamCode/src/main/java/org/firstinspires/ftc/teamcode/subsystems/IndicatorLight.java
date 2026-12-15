@@ -17,16 +17,12 @@ public class IndicatorLight {
 //        light2.setPosition(0);
 
     }
-
-<<<<<<< HEAD
     public void go(double Pos) {
 
         light.setPosition(Pos);
 
     }
 
-=======
->>>>>>> 7942481d4504492c34205d3305f436f3589b844e
     public void riskLevel(double risk) {
 
         light.setPosition(risk < 0.5 ? 0.55: 0.279);

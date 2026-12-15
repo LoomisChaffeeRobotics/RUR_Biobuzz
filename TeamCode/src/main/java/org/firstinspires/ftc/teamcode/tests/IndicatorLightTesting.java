@@ -27,7 +27,6 @@ public class IndicatorLightTesting extends OpMode {
 
     public void loop(){
 
-<<<<<<< HEAD
 //        light.go(0.279);
 
         risk = Risk.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list),camera.getDistanceFromAprilTag(camera.red_cluster_list));
@@ -35,11 +34,9 @@ public class IndicatorLightTesting extends OpMode {
         light.go(risk);
 
         telemetry.addData("risk", risk);
-=======
         light.riskLevel(light.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list),camera.getDistanceFromAprilTag(camera.red_cluster_list)));
 
         telemetry.addData("risk", light.calculateRisk(camera.getAprilTagAngle(camera.red_cluster_list),camera.getDistanceFromAprilTag(camera.red_cluster_list)));
->>>>>>> 7942481d4504492c34205d3305f436f3589b844e
         telemetry.addData("angle", camera.getAprilTagAngle(camera.red_cluster_list));
         telemetry.addData("distance", camera.getDistanceFromAprilTag(camera.red_cluster_list));
 
