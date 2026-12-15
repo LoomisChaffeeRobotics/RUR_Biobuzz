@@ -139,7 +139,7 @@ public class PollenMain extends OpMode {
             isRed = false;
         }
 
-        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list))));
+//        light.riskLevel(Risk.calculateRisk(camera.getAprilTagAngle((isRed ? camera.red_cluster_list : camera.blue_cluster_list)),camera.getDistanceFromAprilTag((isRed ? camera.red_cluster_list : camera.blue_cluster_list))));
 
 //        if (a2Pressed){
 //            if (launcherClass.isLauncherPowered(launcherClass.targetRPMList[0], launcherClass.globalEpsilon)){
