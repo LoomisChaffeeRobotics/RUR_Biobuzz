@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static java.lang.Math.max;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -7,6 +9,8 @@ public class IndicatorLight {
 
     Servo light;
 //    Servo light2;
+
+    public double Pos = 0;
 
     public void init(HardwareMap hardwareMap) {
 
@@ -20,7 +24,13 @@ public class IndicatorLight {
 
     public void riskLevel(double risk) {
 
-        light.setPosition(0.500 - (risk * 0.221));
+        Pos = max(Pos, 0.500 - (risk * 0.221));
+
+    }
+
+    public void update() {
+
+        light.setPosition(Pos);
 
     }
 
