@@ -43,7 +43,7 @@ public class ParkAuto extends OpMode {
 
     //Poses
     private final Pose start = poseFactory.of(12, 132, 0);
-    private final Pose path1 = poseFactory.of(25, 132, 0);
+    private final Pose path1 = poseFactory.of(12, 120, 0);
 
 
     //Paths/
