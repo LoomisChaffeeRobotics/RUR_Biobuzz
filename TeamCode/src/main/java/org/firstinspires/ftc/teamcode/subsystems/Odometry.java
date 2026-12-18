@@ -94,8 +94,14 @@ public class Odometry {
         double headingVel = pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.DEGREES);
         return new double[] {xVel, yVel, headingVel};
     }
+
     public void resetYaw() {
         resetOffsetDegrees = pinpoint.getHeading(AngleUnit.DEGREES);
 
     }
+
+    public void changeOffsets(double xOffsetNew, double yOffsetNew) {
+        pinpoint.setOffsets(xOffsetNew, yOffsetNew, DistanceUnit.INCH);
+    }
+
 }
