@@ -27,8 +27,8 @@ public class Odometry {
         //Configure the odometry sensor as "pinpoint".
 
         //Tracking Point at Center of Robot.
-        double xOffset = -3.265440933347687;
-        double yOffset = -4.302165114034818;
+        double xOffset = -7.560769629290723;
+        double yOffset = -0.8979708754171537;
         //xOffset = Sensor tracking forward/backword movement's distance in inches to the left from the center.
         //yOffset = Sensor tracking left/right movement's distance in inches to the front from the center.
 
