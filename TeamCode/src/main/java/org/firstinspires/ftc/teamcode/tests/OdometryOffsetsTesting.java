@@ -67,7 +67,7 @@ public class OdometryOffsetsTesting extends OpMode {
 
         }
 
-        
+
         telemetry.addData("Robot X: ", odometry.getRobotPosition()[0]);
         telemetry.addData("Robot Y: ", odometry.getRobotPosition()[1]);
         telemetry.addData("Robot Heading: ", odometry.getRobotAngle());
@@ -78,6 +78,8 @@ public class OdometryOffsetsTesting extends OpMode {
 
         telemetry.addData("Current x Offset: ", xOffsetCurrent);
         telemetry.addData("Current y Offset: ", yOffsetCurrent);
+
+        telemetry.update();
 
     }
 }
