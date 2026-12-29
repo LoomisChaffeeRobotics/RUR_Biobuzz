@@ -35,7 +35,7 @@ public class FlowerBumperTesting extends OpMode {
     @Override
     public void loop() {
 
-        drive.driveUpdateFromGamepadInput(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x, odometry.getRobotAngle());
+        drive.driveUpdateFromGamepadInput(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x, odometry.getRobotAngle(), gamepad1.b);
 
         //Can Hold
         if (gamepad1.a){

@@ -99,7 +99,8 @@ public class PollenMain extends OpMode {
                 (double) gamepad1.left_stick_x,
                 (double) -gamepad1.left_stick_y,
                 (gamepad1.x ? drive.turnToHive(isRed ? 1 : 0) : (double) gamepad1.right_stick_x),
-                odometry.getRobotAngle());
+                odometry.getRobotAngle(),
+                gamepad1.b);
 
 
         //launcher handling

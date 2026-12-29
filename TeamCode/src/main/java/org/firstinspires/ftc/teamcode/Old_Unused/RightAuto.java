@@ -27,7 +27,7 @@ public class RightAuto extends OpMode {
     public void loop() {
 //        var += 1;
 
-        drive.driveUpdateFromGamepadInput(0, -multiplier, 0, odometry.getRobotAngle());
+        drive.driveUpdateFromGamepadInput(0, -multiplier, 0, odometry.getRobotAngle(), gamepad1.b);
 
         if (odometry.getRobotPosition()[1] < -24) {
             multiplier = 0;

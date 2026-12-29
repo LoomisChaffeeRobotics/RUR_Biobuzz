@@ -18,6 +18,8 @@ public class Drive {
 
     public double currentYaw = 0;
 
+    public double SlowCoefficient = 0.5;
+
     public double robotYawFromTag = 0;
     Camera cameraClass;
     public void init(HardwareMap hardwareMap) {
@@ -44,7 +46,7 @@ public class Drive {
         frontRight.setPower(rightStick);
         backRight.setPower(rightStick);
     }
-    public void driveUpdateFromGamepadInput(double x, double y, double rx, double yaw) {
+    public void driveUpdateFromGamepadInput(double x, double y, double rx, double yaw, boolean slow) {
 
         currentYaw = yaw;
 
@@ -57,10 +59,10 @@ public class Drive {
         rotX = rotX * strafeCounteract;
 
         double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1);
-        double frontLeftPower = (rotY + rotX + rx) / denominator;
-        double backLeftPower = (rotY - rotX + rx) / denominator;
-        double frontRightPower = (rotY - rotX - rx) / denominator;
-        double backRightPower = (rotY + rotX - rx) / denominator;
+        double frontLeftPower = (rotY + rotX + rx) * (slow ? SlowCoefficient : 1) / denominator;
+        double backLeftPower = (rotY - rotX + rx) * (slow ? SlowCoefficient : 1) / denominator;
+        double frontRightPower = (rotY - rotX - rx) * (slow ? SlowCoefficient : 1) / denominator;
+        double backRightPower = (rotY + rotX - rx) * (slow ? SlowCoefficient : 1) / denominator;
 
         frontLeft.setPower(frontLeftPower);
         backLeft.setPower(backLeftPower);
